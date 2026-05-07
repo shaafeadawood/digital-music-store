@@ -51,10 +51,12 @@ Digital Music Store/
 This project follows the Git Flow branching model with the following structure:
 
 ### Main Branches
+
 - **main**: Production-ready code. Only receives merges from release branches and hotfix branches.
 - **develop**: Integration branch for features. This is the base for all feature development.
 
 ### Supporting Branches
+
 - **feature/\***: Feature branches created from `develop` for new functionality
   - Example: `feature/signin`, `feature/product-details`, `feature/checkout`
 - **release/\***: Release branches created from `develop` for version preparation
@@ -67,6 +69,7 @@ This project follows the Git Flow branching model with the following structure:
 ## Development Workflow
 
 ### Creating a Feature
+
 ```bash
 git checkout develop
 git checkout -b feature/feature-name
@@ -79,12 +82,14 @@ git push origin feature/feature-name
 ### Merging into Develop
 
 **Standard Merge** (preserves full history):
+
 ```bash
 git checkout develop
 git merge --no-ff feature/feature-name -m "feat: Merge feature/feature-name into develop"
 ```
 
 **Squash Merge** (single commit):
+
 ```bash
 git checkout develop
 git merge --squash feature/feature-name
@@ -92,6 +97,7 @@ git commit -m "feat: Feature description"
 ```
 
 ### Creating a Release
+
 ```bash
 git checkout develop
 git checkout -b release/v1.x
@@ -102,6 +108,7 @@ git tag -a v1.x -m "Release version 1.x"
 ```
 
 ### Hotfix for Production
+
 ```bash
 git checkout main
 git checkout -b hotfix/fix-name
@@ -115,14 +122,18 @@ git merge --no-ff hotfix/fix-name -m "hotfix: Sync with main"
 ## Configuration
 
 ### Repository Configuration
+
 User identity is configured at the repository level:
+
 ```bash
 git config --local user.name "fa23-bcs-155"
 git config --local user.email "fa23-bcs-155@cuilahore.edu.pk"
 ```
 
 ### Git Ignore
+
 The following directories are ignored:
+
 - `/bin/` - Binary files and executables
 - `/modules/` - External modules and dependencies
 
@@ -141,6 +152,7 @@ Example: `feat: Add checkout page with payment processing`
 ## Release History
 
 ### Version 1.0
+
 - Initial release with all core features implemented
 - Sign-in/Sign-up authentication
 - Product catalog and browsing
@@ -160,6 +172,7 @@ Example: `feat: Add checkout page with payment processing`
 ## Support
 
 For issues or questions about the Git Flow setup, refer to the commit history:
+
 ```bash
 git log --graph --oneline --decorate --all
 ```
